@@ -1,7 +1,7 @@
 package discovery
 
 import (
-	fmapi "github.com/grafana/fleet-management-api/api/gen/proto/go/pipeline/v1"
+	fmapi "github.com/grafana/fleet-management-api/api/gen/proto/go/pipeline/v2"
 )
 
 // ConfigType identifies the format of a pipeline's contents.

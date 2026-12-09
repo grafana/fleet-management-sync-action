@@ -3,7 +3,7 @@ package discovery
 import (
 	"testing"
 
-	fmapi "github.com/grafana/fleet-management-api/api/gen/proto/go/pipeline/v1"
+	fmapi "github.com/grafana/fleet-management-api/api/gen/proto/go/pipeline/v2"
 	"github.com/stretchr/testify/require"
 )
 

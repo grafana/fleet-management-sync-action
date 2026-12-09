@@ -9,8 +9,8 @@ import (
 	"net/http"
 
 	"connectrpc.com/connect"
-	pipelinev1 "github.com/grafana/fleet-management-api/api/gen/proto/go/pipeline/v1"
-	"github.com/grafana/fleet-management-api/api/gen/proto/go/pipeline/v1/pipelinev1connect"
+	pipelinev2 "github.com/grafana/fleet-management-api/api/gen/proto/go/pipeline/v2"
+	"github.com/grafana/fleet-management-api/api/gen/proto/go/pipeline/v2/pipelinev2connect"
 	"github.com/grafana/fleet-management-sync-action/pkg/config"
 	"github.com/grafana/fleet-management-sync-action/pkg/discovery"
 )
@@ -60,7 +60,7 @@ func performDryRun(pipelines []*discovery.Pipeline) error {
 }
 
 func performSync(cfg *config.Config, pipelines []*discovery.Pipeline) error {
-	fmPipelines := make([]*pipelinev1.Pipeline, 0, len(pipelines))
+	fmPipelines := make([]*pipelinev2.Pipeline, 0, len(pipelines))
 	for _, p := range pipelines {
 		// Add global matcher if configured and non-empty
 		if cfg.GlobalMatcher != "" {
@@ -69,10 +69,10 @@ func performSync(cfg *config.Config, pipelines []*discovery.Pipeline) error {
 		fmPipelines = append(fmPipelines, p.ToFleetManagementPipeline())
 	}
 
-	req := &connect.Request[pipelinev1.SyncPipelinesRequest]{
-		Msg: &pipelinev1.SyncPipelinesRequest{
-			Source: &pipelinev1.PipelineSource{
-				Type:      pipelinev1.PipelineSource_SOURCE_TYPE_GIT,
+	req := &connect.Request[pipelinev2.SyncPipelinesRequest]{
+		Msg: &pipelinev2.SyncPipelinesRequest{
+			Source: &pipelinev2.PipelineSource{
+				Type:      pipelinev2.PipelineSource_SOURCE_TYPE_GIT,
 				Namespace: cfg.Namespace,
 			},
 			Pipelines: fmPipelines,
@@ -86,7 +86,7 @@ func performSync(cfg *config.Config, pipelines []*discovery.Pipeline) error {
 	buf := fmt.Appendf(nil, "%s:%s", cfg.Username, cfg.Token)
 	credentials := base64.StdEncoding.EncodeToString(buf)
 
-	client := pipelinev1connect.NewPipelineServiceClient(
+	client := pipelinev2connect.NewPipelineServiceClient(
 		httpClient,
 		cfg.FleetManagementURL,
 		connect.WithInterceptors(basicAuthInterceptor(credentials)),
