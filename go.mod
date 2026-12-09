@@ -1,9 +1,9 @@
 module github.com/grafana/fleet-management-sync-action
 
-go 1.24.3
+go 1.26.0
 
 require (
-	connectrpc.com/connect v1.16.1
+	connectrpc.com/connect v1.21.1
 	github.com/goccy/go-yaml v1.19.2
 	github.com/grafana/fleet-management-api v1.5.0
 	github.com/stretchr/testify v1.11.1
